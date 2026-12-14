@@ -44,6 +44,12 @@ export default defineConfig({
     // 必须在白名单里，否则 Vite 会以 403 拒掉（页面一片空白，只报 Blocked request）。
     // 前置点表示放行该域名的所有子域。
     allowedHosts: ['chaoqian.rainy.cc.cd', '.rainy.cc.cd', 'localhost', '127.0.0.1', '192.168.1.200'],
+    watch: {
+      // 日志和构建产物不能进监听范围：把 dev 的 stdout 重定向到项目根目录下的 .log 时，
+      // 每写一行日志都会触发文件变更 → HMR → 再写日志，事件循环被自己打满，请求全部超时。
+      // dist 变化同理（npm run build 时 dev 会疯狂 reload）。
+      ignored: ['**/*.log', '**/dist/**', '**/.node16/**', '**/node_modules.node22/**'],
+    },
   },
   preview: {
     port: 4173,
