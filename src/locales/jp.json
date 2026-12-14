@@ -4,6 +4,10 @@
   "app.noConfig": "データソースが未設定です。右側で設定してください。",
   "app.loadTableFailed": "テーブルの読み込みに失敗しました：{{error}}",
   "app.loadTableFailedTip": "このプラグインにテーブルの閲覧権限があるか確認してください。",
+
+  "err.appNotPublished": "Feishu がリクエストを拒否しました：アプリはまだ「作成中」で、公開済みバージョンがありません。バージョンを公開するか、ローカルプレビュー（?mock=config）をご利用ください。",
+  "err.hostTimeout": "Feishu ホストが応答しません。再読み込みしてください。",
+  "err.noPermission": "このアカウントにはテーブルの閲覧権限がありません。",
   "app.calculating": "計算しています…",
   "app.groupFallback": "行",
 

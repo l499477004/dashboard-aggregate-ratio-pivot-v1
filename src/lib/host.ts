@@ -327,6 +327,31 @@ class SdkHost implements HostApi {
   }
 }
 
+/**
+ * 把宿主返回的英文错误归到可翻译的类别上。
+ * 最常见的 `currently in creation status` 是开放平台应用还没发布，
+ * 不是插件故障——原样显示英文会让人误判成代码 bug。
+ */
+export type HostErrorKey = 'err.appNotPublished' | 'err.hostTimeout' | 'err.noPermission';
+
+export function classifyHostError(message: string): HostErrorKey | null {
+  const m = (message || '').toLowerCase();
+  if (m.includes('currently in creation status')) return 'err.appNotPublished';
+  if (m.includes('host-probe-timeout') || m.includes('timeout') || m.includes('timed out')) {
+    return 'err.hostTimeout';
+  }
+  if (
+    m.includes('permission') ||
+    m.includes('forbidden') ||
+    m.includes('denied') ||
+    m.includes('1061045') ||
+    m.includes('1254')
+  ) {
+    return 'err.noPermission';
+  }
+  return null;
+}
+
 let resolved: HostApi | null = null;
 let pending: Promise<HostApi> | null = null;
 

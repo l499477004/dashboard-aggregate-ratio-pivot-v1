@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { CSSProperties } from 'react';
 import type { ICategory, IData, IDataRange } from '@lark-base-open/js-sdk';
-import { resolveHost } from './lib/host';
+import { classifyHostError, resolveHost } from './lib/host';
 import { LIGHT_THEME, mockControls } from './lib/mock';
 import { buildDefaultConfig } from './lib/config';
 import { EMPTY_FILTER, aggregateLocal, filterRecords, isFilterableField, pickDateField, pickFilterFields } from './lib/local';
@@ -28,6 +28,11 @@ import './styles.css';
 
 export default function App() {
   const { t } = useTranslation();
+  // 宿主错误先归类再翻译，避免把平台侧报错原样甩给用户
+  const describeError = (message: string) => {
+    const key = classifyHostError(message);
+    return key ? t(key) : message;
+  };
   const [api, setApi] = useState<HostApi | null>(null);
   const [state, setState] = useState<PluginState>('View');
   const [theme, setTheme] = useState<HostTheme>(LIGHT_THEME);
@@ -497,10 +502,10 @@ export default function App() {
         {pending ? (
           <div className="placeholder">{t('app.loadingData')}</div>
         ) : !config ? (
-          <div className="placeholder">{initError || t('app.noConfig')}</div>
+          <div className="placeholder">{initError ? describeError(initError) : t('app.noConfig')}</div>
         ) : loadError && !fallback.length ? (
           <div className="placeholder">
-            {t('app.loadTableFailed', { error: loadError })}
+            {t('app.loadTableFailed', { error: describeError(loadError) })}
             <br />
             {t('app.loadTableFailedTip')}
           </div>

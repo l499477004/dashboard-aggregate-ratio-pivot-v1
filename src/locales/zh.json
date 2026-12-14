@@ -4,6 +4,10 @@
   "app.noConfig": "还没有配置数据源，请在右侧完成设置。",
   "app.loadTableFailed": "读取数据表失败：{{error}}",
   "app.loadTableFailedTip": "请确认插件对该数据表有阅读权限。",
+
+  "err.appNotPublished": "飞书拒绝了请求：开放平台里的应用还在「创建中」，没有任何已发布版本。请先创建版本并申请发布，或改用本地预览（地址后加 ?mock=config）。",
+  "err.hostTimeout": "飞书宿主没有响应，请刷新页面重试。",
+  "err.noPermission": "当前账号没有读取该数据表的权限。",
   "app.calculating": "正在计算…",
   "app.groupFallback": "行",
 
