@@ -1,11 +1,8 @@
-# 构建产物是"已构建好的静态文件"，不做任何换行符转换：
-# 否则 Windows 上（core.autocrlf=true）克隆出来是 CRLF，重新 build 又变回 LF，
-# git status 永远显示 dist 被修改，容易误提交带 CRLF 的产物。
-dist/** -text
+# 源码统一 LF（仓库内与检出后都是 LF）。
+# 不这样写的话，Windows 上 core.autocrlf=true 会把根目录 index.html / public 里的文件
+# 检出成 CRLF，vite 构建时原样复制进 dist，导致「重新 build 后 dist 显示被修改」。
+* text=auto eol=lf
 
-# 源码统一按文本处理，仓库里存 LF
-*.ts text eol=lf
-*.tsx text eol=lf
-*.json text eol=lf
-*.css text eol=lf
-*.md text eol=lf
+# 构建产物是"已构建好的静态文件"，不做任何换行符转换，
+# 保证「重新 build → git status 干净」，仓库里的 dist 就是构建结果本身。
+dist/** -text
