@@ -4,6 +4,10 @@
   "app.noConfig": "No data source yet. Finish the setup on the right.",
   "app.loadTableFailed": "Failed to read the table: {{error}}",
   "app.loadTableFailedTip": "Make sure this plugin has read access to the table.",
+
+  "err.appNotPublished": "Feishu rejected the request: the app is still in creation status and has no published version. Publish a version first, or use local preview (?mock=config).",
+  "err.hostTimeout": "The Feishu host did not respond. Please refresh and try again.",
+  "err.noPermission": "This account has no permission to read the table.",
   "app.calculating": "Calculating…",
   "app.groupFallback": "Row",
 
