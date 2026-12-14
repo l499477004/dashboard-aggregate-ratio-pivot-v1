@@ -45,10 +45,23 @@ export default defineConfig({
     // 前置点表示放行该域名的所有子域。
     allowedHosts: ['chaoqian.rainy.cc.cd', '.rainy.cc.cd', 'localhost', '127.0.0.1', '192.168.1.200'],
     watch: {
-      // 日志和构建产物不能进监听范围：把 dev 的 stdout 重定向到项目根目录下的 .log 时，
-      // 每写一行日志都会触发文件变更 → HMR → 再写日志，事件循环被自己打满，请求全部超时。
-      // dist 变化同理（npm run build 时 dev 会疯狂 reload）。
-      ignored: ['**/*.log', '**/dist/**', '**/.node16/**', '**/node_modules.node22/**'],
+      // chokidar 只有在**目录路径本身**命中 ignored 时才会跳过遍历，
+      // 只写 '**/foo/**' 仍会进去逐个 stat，所以两种形式都要写。
+      // .node16（102M）和 node_modules.node22（104M）各有几万个文件，扫它们能把 CPU 打满，
+      // 表现为服务能启动、头几秒正常，随后所有请求超时（事件循环 100% 占满）。
+      // 日志同理：dev 的 stdout 若重定向到项目根目录，写一行就触发一次变更。
+      ignored: [
+        '**/*.log',
+        '**/.git/**',
+        '**/node_modules/**',
+        '**/node_modules.node22',
+        '**/node_modules.node22/**',
+        '**/.node16',
+        '**/.node16/**',
+        '**/.shots',
+        '**/.shots/**',
+        '**/dist/**',
+      ],
     },
   },
   preview: {
